@@ -17,5 +17,15 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+     semi: ['error', 'always'],
+     quotes: ['error', 'single'],
+     indent: ['error', 2],
+     'key-spacing': ['error', { beforeColon: false, afterColon: true }],
+     'space-infix-ops': 'error',
+     'space-in-parens': ['error', 'never'],
+     'keyword-spacing': 'error',
+     'space-before-function-paren': ['error', 'always'],
+},
   },
 ])
