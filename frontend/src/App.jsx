@@ -36,7 +36,7 @@ function App() {
     setQualityStatus('')
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/review', {
+      const response = await fetch('https://codemind-ai-g5zt.onrender.com/review', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
