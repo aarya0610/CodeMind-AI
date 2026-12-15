@@ -123,17 +123,16 @@ def analyze_javascript_code(code):
 
 def fix_javascript_code(code):
     try:
-        print("JavaScript Auto-Fix function called")
-
         frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+        eslint_path = frontend_dir / "node_modules" / "eslint" / "bin" / "eslint.js"
+
+        if not eslint_path.exists():
+            return None
 
         result = subprocess.run(
             [
-                "cmd",
-                "/c",
-                "C:\\Program Files\\nodejs\\npx.cmd",
-                "--no-install",
-                "eslint",
+                "node",
+                str(eslint_path),
                 "--fix-dry-run",
                 "--stdin",
                 "--stdin-filename",
@@ -145,27 +144,20 @@ def fix_javascript_code(code):
             capture_output=True,
             text=True,
             timeout=20,
-            cwd=frontend_dir
+            cwd=str(frontend_dir)
         )
-
-        print("ESLint Return Code:", result.returncode)
-        print("ESLint STDOUT:", result.stdout)
-        print("ESLint STDERR:", result.stderr)
 
         if result.returncode not in (0, 1):
             return None
 
-        import json
+        eslint_result = json.loads(result.stdout)
 
-        if result.stdout.strip():
-            eslint_result = json.loads(result.stdout)
-            if eslint_result and eslint_result[0].get("output") is not None:
-                return eslint_result[0]["output"]
+        if eslint_result and eslint_result[0].get("output") is not None:
+            return eslint_result[0]["output"]
 
         return code
 
-    except (FileNotFoundError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:
-        print("JavaScript Auto-Fix Error:", error)
+    except (FileNotFoundError, subprocess.TimeoutExpired, json.JSONDecodeError):
         return None
 
 
